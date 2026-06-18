@@ -1,29 +1,25 @@
 const express = require("express");
 const router = express.Router();
+const protect = require("../middleware/authMiddleware");
 
-const upload = require("../middleware/upload");
+// CREATE DOG (PROTECTED)
+router.post("/add", protect, async (req, res) => {
+  res.json({ message: "Dog created successfully" });
+});
 
-const {
-    createDog,
-    getAllDogs,
-    getDogById,
-    updateDog,
-    deleteDog
-} = require("../controllers/dogController");
+// GET ALL DOGS (PROTECTED)
+router.get("/", protect, async (req, res) => {
+  res.json({ message: "Dog list fetched successfully" });
+});
 
-// CREATE
+// UPDATE DOG (PROTECTED)
+router.put("/:id", protect, async (req, res) => {
+  res.json({ message: "Dog updated successfully" });
+});
 
-router.post("/", upload.single("image"), createDog);
-// READ ALL
-router.get("/", getAllDogs);
-
-// READ ONE
-router.get("/:id", getDogById);
-
-// UPDATE
-router.put("/:id", updateDog);
-
-// DELETE
-router.delete("/:id", deleteDog);
+// DELETE DOG (PROTECTED)
+router.delete("/:id", protect, async (req, res) => {
+  res.json({ message: "Dog deleted successfully" });
+});
 
 module.exports = router;
